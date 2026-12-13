@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Firmware update | Kasser Synths</title>
+<link rel="shortcut icon" href="https://kassersynths.com/contenido/favico.png" type="image/x-icon" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css?family=Oxanium:300,400,700&amp;display=swap" rel="stylesheet" />
+<style>
+html,body{margin:0;background:#111;color:#fff}
+body{font-family:"Oxanium",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.ks-top{background:#000;border-bottom:1px solid #292929}
+.ks-top-inner{max-width:720px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ks-top img{height:48px;width:auto;display:block}
+.ks-top nav{display:flex;gap:16px}
+.ks-top a{color:#fff;text-decoration:none;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+.ks-top a:hover{color:#00edff}
+main{max-width:720px;margin:0 auto;padding:28px 20px 48px}
+h1{font-weight:300;font-size:34px;line-height:1.15;margin:0 0 8px}
+.lead{margin:0 0 22px;color:#cfcfcf;font-size:18px}
+ol{margin:0 0 22px;padding:0;list-style:none;counter-reset:step}
+ol li{counter-increment:step;position:relative;padding:10px 12px 10px 46px;margin:0 0 8px;background:#0d0d0d;border:1px solid #292929}
+ol li::before{content:counter(step);position:absolute;left:12px;top:10px;width:24px;height:24px;border:2px solid #ff02ff;border-radius:50%;color:#ff02ff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.panel{background:#0d0d0d;border:1px solid #292929;padding:20px}
+.status{margin:0 0 16px;color:#b5b5b5}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#777;margin-right:8px}
+.dot.on{background:#3ddc84}
+.model{font-size:28px;font-weight:300;margin:0 0 4px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.info div{background:#000;border:1px solid #292929;padding:8px 12px}
+.info dt{margin:0;color:#b5b5b5;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.info dd{margin:2px 0 0;font-size:16px}
+.ver{margin:0 0 16px;color:#00edff}
+label{display:block;margin:0 0 8px;color:#b5b5b5;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+select,input[type=password]{width:100%;max-width:420px;height:48px;padding:0 14px;color:#fff;background:#000;border:1px solid #292929;border-radius:0;font:inherit;font-size:16px}
+select:focus,input:focus,button:focus{outline:2px solid #00edff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+button{height:48px;padding:0 22px;background:#ff02ff;color:#fff;border:2px solid #ff02ff;font:inherit;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+button:hover:not(:disabled){background:#fff;border-color:#fff;color:#000}
+button:disabled,button.ghost:disabled{background:#2a2a2a;border-color:#3a3a3a;color:#8a8a8a;opacity:1;cursor:not-allowed}
+button.ghost{background:transparent;color:#ff02ff}
+.track{height:16px;background:#000;border:1px solid #292929;margin-top:18px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#00edff,#ff02ff)}
+.pct{margin:8px 0 0;color:#b5b5b5;font-size:14px}
+.warn{margin:14px 0 0;color:#ffe600}
+.ok{margin:14px 0 0;color:#3ddc84;font-size:18px}
+.bad{margin:14px 0 0;color:#ff4d6d}
+.service{margin-top:28px}
+.service summary{cursor:pointer;color:#777;font-size:14px}
+.service p{color:#b5b5b5;font-size:14px}
+[hidden]{display:none !important}
+footer{max-width:720px;margin:0 auto;padding:0 20px 28px;color:#777;font-size:13px}
+footer a{color:#b5b5b5}
+@media (max-width:640px){
+h1{font-size:28px}
+.ks-top-inner{flex-direction:column;align-items:flex-start}
+button{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="ks-top">
+  <div class="ks-top-inner">
+    <a href="https://kassersynths.com" title="Kasser Synths"><img src="https://kassersynths.com/contenido/logo-kasser-synths-white.png" alt="Kasser Synths" /></a>
+    <nav>
+      <a href="https://kassersynths.com/products/">Products</a>
+      <a href="https://kassersynths.com/resources/">Resources</a>
+      <a href="https://kassersynths.com/contact-us/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Firmware update</h1>
+  <p class="lead">Chrome or Edge. Leave the cable in until it says Done.</p>
+  <ol>
+    <li>Hold SW1 until every screen says READY TO UPLOAD.</li>
+    <li>Press Connect.</li>
+    <li>Press Update and wait.</li>
+  </ol>
+  <div class="panel">
+    <p id="fw-detect-status" class="status"><span class="dot"></span>Connect the synth.</p>
+    <p id="fw-model" class="model" hidden></p>
+    <p id="fw-version" class="ver" hidden>v2.10</p>
+    <dl id="fw-info" class="info" hidden>
+      <div><dt>MCU</dt><dd id="fw-info-mcu"></dd></div>
+      <div><dt>OLED</dt><dd id="fw-info-oled"></dd></div>
+      <div><dt>Touch</dt><dd id="fw-info-touch"></dd></div>
+      <div><dt>Rotary</dt><dd id="fw-info-rotary"></dd></div>
+      <div><dt>Sound chip</dt><dd id="fw-info-chip"></dd></div>
+      <div><dt>VGM</dt><dd id="fw-info-vgm"></dd></div>
+    </dl>
+    <div id="fw-chooser" hidden>
+      <label for="fw-device-select">Model</label>
+      <select id="fw-device-select"></select>
+    </div>
+    <div id="fw-file-row" hidden>
+      <div class="row">
+        <button type="button" id="fw-upload-btn" class="ghost">Upload</button>
+      </div>
+      <input id="fw-file" type="file" accept=".bin,application/octet-stream" hidden />
+      <p id="fw-file-name" class="ver" hidden></p>
+    </div>
+    <div class="row">
+      <button type="button" id="fw-connect-btn">Connect</button>
+      <button type="button" id="fw-update-btn" disabled>Update</button>
+      <button type="button" id="fw-abort-btn" class="ghost" hidden>Stop</button>
+    </div>
+    <div id="fw-progress" hidden>
+      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Update progress"><div id="fw-progress-bar" class="bar"></div></div>
+      <p id="fw-progress-label" class="pct">0%</p>
+      <p id="fw-warn" class="warn" hidden>Do not unplug the cable.</p>
+    </div>
+    <p id="fw-status-success" class="ok" hidden>Done. The synth restarts on its own.</p>
+    <p id="fw-status-error" class="bad" hidden></p>
+    <div class="row">
+      <button type="button" id="fw-retry-btn" hidden>Try again</button>
+    </div>
+    <details class="service" id="fw-service">
+      <summary>Service</summary>
+      <p>Upload a .bin from your computer, then press Update.</p>
+      <label for="fw-service-key">Code</label>
+      <input id="fw-service-key" type="password" autocomplete="off" />
+      <div class="row"><button type="button" id="fw-service-btn" class="ghost">Unlock</button></div>
+    </details>
+  </div>
+</main>
+<footer>If the countdown does not start, let go of SW1. You return to the menu you were on. Older DAFM firmware: <a href="legacy/GENESIS_ARCADE_firmware_v1-98.zip" download>Genesis and Arcade v1.98</a>, <a href="legacy/BLASTER_firmware_v2-02.zip" download>Blaster v2.02</a>.</footer>
+<script src="loader.js"></script>
+</body>
+</html>
